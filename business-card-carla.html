@@ -1,4 +1,14 @@
-<style>:root {
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Holistic therapies with Carla Camposinhos at The Healing Space in Annyalla, County Monaghan.">
+  <meta name="theme-color" content="#fceee6">
+  <title>Carla Camposinhos | The Healing Space</title>
+  <link rel="icon" href="Logo.png" type="image/png">
+  <style>
+    :root {
       --page-degrade: linear-gradient(145deg, #fceee6 0%, #e9f4ee 50%, #ece8fa 100%);
       --card-degrade: linear-gradient(165deg, #fff9f5 0%, #f1f8f4 48%, #f3effc 100%);
       --text-main: #232b38;
@@ -115,6 +125,7 @@
       aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
+      mix-blend-mode: multiply;
       filter: drop-shadow(0 10px 22px rgba(35, 43, 56, 0.12));
       animation: gentleFloat 6.5s ease-in-out infinite;
     }
@@ -266,7 +277,7 @@
     /* Tactile 3D Direct Contact Pills */
     .direct-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 12px;
       margin-top: 13px;
     }
@@ -434,6 +445,10 @@
         inset 0 1px 0 #ffffff;
       flex-shrink: 0;
     }
+    .google-g {
+      color: #4285f4;
+      font: 700 23px/1 Arial, sans-serif;
+    }
     .google-title {
       font-size: 0.88rem;
       font-weight: 700;
@@ -506,20 +521,20 @@
       .toast {
         transition: none !important;
       }
-    }</style>
-<main class="card"><!-- Top Header: Transparent Banner Blending Seamlessly into Body/Card Gradient -->
+    }
+  </style>
+</head>
+<body>
+<main class="card">
   <div class="banner-wrapper">
-    <img class="banner" style="display: none;" src="Logo.png" alt="The Healing Space Cover">
-    <div class="banner-overlay">&nbsp;</div>
     <div class="header-logo-bar">
-      <img class="header-logo" src="https://share1.cloudhq-mkt3.net/0847b980ee4ad5.png" alt="The Healing Space Logo" width="300" height="300">
+      <img class="header-logo" src="Logo.png" alt="The Healing Space logo" width="300" height="300">
     </div>
   </div>
-  <div class="content"><!-- Circular Personal Photo overlapping bottom of logo -->
+  <div class="content">
     <div class="avatar-ring">
-      <img class="profile-photo" src="https://share1.cloudhq-mkt3.net/adeac52e46c6ac.png" alt="Carla Camposinhos">
+      <img class="profile-photo" src="photo.png" alt="Carla Camposinhos" width="108" height="108">
     </div>
-<!-- Name, Business & Location -->
     <div class="stagger-item stagger-1">
       <h1>Carla Camposinhos</h1>
       <div class="identity-meta">
@@ -527,36 +542,67 @@
         <div class="location">Annyalla, Monaghan Co.</div>
       </div>
     </div>
-<!-- Business Intro -->
     <div class="stagger-item stagger-2">
-      <p class="intro-box">☀️ Holistic therapies to relieve pain and stress. Specializing in Therapeutic Massage, Reflexology, Reiki, and Emotional Therapy.</p>
-<!-- Tactile 3D Save Contact Button --> 
-      <button class="btn-save" type="button">Save Contact to Phone / PC</button> <!-- Direct Call & Email -->
+      <p class="intro-box">Holistic therapies to relieve pain and stress. Specializing in therapeutic massage, reflexology, Reiki, and emotional therapy.</p>
+      <button class="btn-save" type="button">Save Contact</button>
       <div class="direct-actions">
-        <a href="tel:+353000000000" class="action-pill call">Call</a> 
-        <a href="mailto:carla.avsmartins@gmail.com" class="action-pill email">Email</a>
+        <a href="mailto:carla.avsmartins@gmail.com" class="action-pill email">Email Carla</a>
       </div>
     </div>
-<!-- Social Media Icons -->
     <div class="stagger-item stagger-3">
       <div class="section-label">Connect on Social</div>
-      <div class="social-row"><!-- Instagram --> 
-        <a href="https://instagram.com/thehealingspace.carla" target="_blank" rel="noopener" class="social-icon ig" aria-label="Instagram" title="Instagram"></a> <!-- Facebook --> 
-        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" class="social-icon fb" aria-label="Facebook" title="Facebook"></a> <!-- TikTok --> 
-        <a href="https://tiktok.com/@yourhandle" target="_blank" rel="noopener" class="social-icon tt" aria-label="TikTok" title="TikTok"></a> <!-- LinkedIn --> 
-        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="social-icon li" aria-label="LinkedIn" title="LinkedIn"></a>
+      <div class="social-row">
+        <a href="https://instagram.com/thehealingspace.carla" target="_blank" rel="noopener noreferrer" class="social-icon ig" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="18" cy="6" r="1" fill="currentColor"></circle>
+          </svg>
+        </a>
       </div>
     </div>
-<!-- Google Business Profile & Reviews -->
     <div class="stagger-item stagger-4">
-      <div class="google-left">
-        <div class="google-badge">&nbsp;</div>
-        <div>
-          <div class="google-title">Google Business &amp; Reviews</div>
-          <div class="google-sub">★★★★★ Read client recommendations</div>
+      <a class="google-review-card" href="https://www.google.com/search?q=The+Healing+Space+Carla+Camposinhos+Annyalla" target="_blank" rel="noopener noreferrer">
+        <div class="google-left">
+          <div class="google-badge" aria-hidden="true"><span class="google-g">G</span></div>
+          <div>
+            <div class="google-title">Google Business &amp; Reviews</div>
+            <div class="google-sub">Find us and read client reviews</div>
+          </div>
         </div>
+        <span class="google-arrow" aria-hidden="true">↗</span>
+      </a>
       </div>
     </div>
   </div>
 </main>
 <div id="toast" class="toast">Contact card downloaded ✓</div>
+<script>
+  document.querySelector(".btn-save").addEventListener("click", () => {
+    const contact = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Camposinhos;Carla;;;",
+      "FN:Carla Camposinhos",
+      "ORG:The Healing Space",
+      "EMAIL;TYPE=INTERNET:carla.avsmartins@gmail.com",
+      "ADR;TYPE=WORK:;;Annyalla;Monaghan;;;Ireland",
+      "END:VCARD"
+    ].join("\r\n");
+    const file = new Blob([contact], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Carla-Camposinhos.vcf";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+
+    const toast = document.querySelector("#toast");
+    toast.classList.add("show");
+    window.setTimeout(() => toast.classList.remove("show"), 2500);
+  });
+</script>
+</body>
+</html>
