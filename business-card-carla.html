@@ -1,0 +1,562 @@
+<style>:root {
+      --page-degrade: linear-gradient(145deg, #fceee6 0%, #e9f4ee 50%, #ece8fa 100%);
+      --card-degrade: linear-gradient(165deg, #fff9f5 0%, #f1f8f4 48%, #f3effc 100%);
+      --text-main: #232b38;
+      --text-muted: #5e6a7c;
+      --pastel-sage: #d6ece0;
+      --pastel-sage-dark: #26573f;
+      --pastel-blush: linear-gradient(180deg, #fff2f3 0%, #f9dfe2 100%);
+      --pastel-lavender: linear-gradient(180deg, #f3f0ff 0%, #e4defc 100%);
+      --pastel-butter: linear-gradient(180deg, #fff9e6 0%, #faecc3 100%);
+      --accent-3d: linear-gradient(180deg, #698d7d 0%, #527364 100%);
+      --accent-3d-hover: linear-gradient(180deg, #5f8272 0%, #486759 100%);
+    }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: var(--page-degrade);
+      background-size: 160% 160%;
+      animation: bgDrift 18s ease-in-out infinite alternate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 14px;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes bgDrift {
+      0% { background-position: 0% 20%; }
+      100% { background-position: 100% 80%; }
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-degrade);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 50px -14px rgba(64, 78, 99, 0.18),
+        0 6px 16px -4px rgba(64, 78, 99, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .stagger-item {
+      animation: fadeUpSoft 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .stagger-1 { animation-delay: 0.08s; }
+    .stagger-2 { animation-delay: 0.16s; }
+    .stagger-3 { animation-delay: 0.24s; }
+    .stagger-4 { animation-delay: 0.32s; }
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Transparent banner so the exact body/card background shows through seamlessly */
+    .banner-wrapper {
+      position: relative;
+      height: clamp(290px, 78vw, 335px);
+      width: 100%;
+      background: transparent;
+      overflow: visible;
+    }
+    .banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.14;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 25%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 25%, rgba(0, 0, 0, 0) 100%);
+    }
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+    .header-logo-bar {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      padding: 0 16px;
+    }
+    .header-logo {
+      width: min(300px, 74vw);
+      height: min(300px, 74vw);
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(35, 43, 56, 0.12));
+      animation: gentleFloat 6.5s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    /* Identity Section */
+    .content {
+      padding: 0 24px 28px;
+      text-align: center;
+      position: relative;
+      background: transparent;
+    }
+    /* Circular Portrait Photo overlapping bottom of logo */
+    .avatar-ring {
+      width: 108px;
+      height: 108px;
+      margin: -54px auto 14px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #dcece3, #e6defa);
+      box-shadow:
+        0 12px 26px rgba(35, 43, 56, 0.18),
+        0 3px 8px rgba(35, 43, 56, 0.08),
+        inset 0 2px 3px rgba(255, 255, 255, 1);
+      position: relative;
+      z-index: 3;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .avatar-ring:hover {
+      transform: scale(1.03);
+    }
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      border: 3px solid #ffffff;
+      display: block;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+    .identity-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .business-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: var(--pastel-sage);
+      color: var(--pastel-sage-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .location {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .intro-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: #3f4a5a;
+      text-align: left;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        0 4px 12px rgba(64, 78, 99, 0.04);
+    }
+    /* Tactile 3D Primary Button: Save Contact with subtle sheen */
+    .btn-save {
+      position: relative;
+      overflow: hidden;
+      margin-top: 18px;
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid #49685a;
+      border-bottom-width: 4px;
+      border-radius: 16px;
+      background: var(--accent-3d);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+      box-shadow:
+        0 10px 20px -6px rgba(73, 104, 90, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-save::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.24) 50%,
+        transparent 100%
+      );
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-save:hover {
+      background: var(--accent-3d-hover);
+      transform: translateY(-1px);
+      box-shadow:
+        0 13px 24px -6px rgba(73, 104, 90, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .btn-save:hover::after {
+      left: 130%;
+    }
+    .btn-save:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      box-shadow:
+        0 4px 10px -2px rgba(73, 104, 90, 0.35),
+        inset 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    /* Tactile 3D Direct Contact Pills */
+    .direct-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 13px;
+    }
+    .action-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      border: 1px solid rgba(40, 48, 61, 0.1);
+      border-bottom-width: 3px;
+      box-shadow:
+        0 6px 14px -4px rgba(40, 48, 61, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .action-pill.call {
+      background: var(--pastel-lavender);
+      border-bottom-color: #c9bff5;
+    }
+    .action-pill.email {
+      background: var(--pastel-blush);
+      border-bottom-color: #ecc4c9;
+    }
+    .action-pill:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 18px -4px rgba(40, 48, 61, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .action-pill:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      box-shadow: 0 2px 6px rgba(40, 48, 61, 0.08);
+    }
+    /* Tactile 3D Social Media Icon Row */
+    .section-label {
+      margin-top: 22px;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #7d8899;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .social-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid rgba(40, 48, 61, 0.09);
+      border-bottom-width: 3px;
+      box-shadow:
+        0 8px 16px -4px rgba(40, 48, 61, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+    }
+    .social-icon svg {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+      display: block;
+      transition: transform 0.18s ease;
+      filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
+    }
+    .social-icon.ig {
+      background: linear-gradient(180deg, #fff1f5 0%, #fad8e2 100%);
+      border-bottom-color: #ebb7c7;
+      color: #c13584;
+    }
+    .social-icon.fb {
+      background: linear-gradient(180deg, #f0f6ff 0%, #d9e8fc 100%);
+      border-bottom-color: #b8d2f5;
+      color: #1877f2;
+    }
+    .social-icon.tt {
+      background: linear-gradient(180deg, #effbfa 0%, #d8f1ef 100%);
+      border-bottom-color: #b5deda;
+      color: #111827;
+    }
+    .social-icon.li {
+      background: linear-gradient(180deg, #eff7fd 0%, #d6eaf9 100%);
+      border-bottom-color: #b4d5ef;
+      color: #0a66c2;
+    }
+    .social-icon:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 12px 20px -4px rgba(40, 48, 61, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    .social-icon:hover svg {
+      transform: scale(1.08);
+    }
+    .social-icon:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      box-shadow: 0 3px 8px rgba(40, 48, 61, 0.1);
+    }
+    /* Tactile 3D Google Business & Reviews Card */
+    .google-review-card {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 17px;
+      background: var(--pastel-butter);
+      border: 1px solid #eed692;
+      border-bottom-width: 3px;
+      border-bottom-color: #dfc06c;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow:
+        0 8px 18px -5px rgba(180, 140, 40, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .google-review-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 22px -5px rgba(180, 140, 40, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .google-review-card:hover .google-arrow {
+      transform: translateX(3px);
+    }
+    .google-review-card:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      box-shadow: 0 3px 8px rgba(180, 140, 40, 0.14);
+    }
+    .google-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .google-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 #ffffff;
+      flex-shrink: 0;
+    }
+    .google-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #232b38;
+    }
+    .google-sub {
+      font-size: 0.78rem;
+      color: #6b5e38;
+      margin-top: 1px;
+    }
+    .google-arrow {
+      color: #8a7740;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #232b38;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (max-width: 380px) {
+      .content {
+        padding: 0 18px 24px;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+      .direct-actions {
+        grid-template-columns: 1fr;
+      }
+      .social-icon {
+        width: 48px;
+        height: 48px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .card,
+      .stagger-item,
+      .header-logo {
+        animation: none !important;
+      }
+      .btn-save::after {
+        display: none;
+      }
+      .avatar-ring,
+      .btn-save,
+      .action-pill,
+      .social-icon,
+      .social-icon svg,
+      .google-review-card,
+      .google-arrow,
+      .toast {
+        transition: none !important;
+      }
+    }</style>
+<main class="card"><!-- Top Header: Transparent Banner Blending Seamlessly into Body/Card Gradient -->
+  <div class="banner-wrapper">
+    <img class="banner" style="display: none;" src="Logo.png" alt="The Healing Space Cover">
+    <div class="banner-overlay">&nbsp;</div>
+    <div class="header-logo-bar">
+      <img class="header-logo" src="https://share1.cloudhq-mkt3.net/0847b980ee4ad5.png" alt="The Healing Space Logo" width="300" height="300">
+    </div>
+  </div>
+  <div class="content"><!-- Circular Personal Photo overlapping bottom of logo -->
+    <div class="avatar-ring">
+      <img class="profile-photo" src="https://share1.cloudhq-mkt3.net/adeac52e46c6ac.png" alt="Carla Camposinhos">
+    </div>
+<!-- Name, Business & Location -->
+    <div class="stagger-item stagger-1">
+      <h1>Carla Camposinhos</h1>
+      <div class="identity-meta">
+        <div class="business-pill">The Healing Space</div>
+        <div class="location">Annyalla, Monaghan Co.</div>
+      </div>
+    </div>
+<!-- Business Intro -->
+    <div class="stagger-item stagger-2">
+      <p class="intro-box">☀️ Holistic therapies to relieve pain and stress. Specializing in Therapeutic Massage, Reflexology, Reiki, and Emotional Therapy.</p>
+<!-- Tactile 3D Save Contact Button --> 
+      <button class="btn-save" type="button">Save Contact to Phone / PC</button> <!-- Direct Call & Email -->
+      <div class="direct-actions">
+        <a href="tel:+353000000000" class="action-pill call">Call</a> 
+        <a href="mailto:carla.avsmartins@gmail.com" class="action-pill email">Email</a>
+      </div>
+    </div>
+<!-- Social Media Icons -->
+    <div class="stagger-item stagger-3">
+      <div class="section-label">Connect on Social</div>
+      <div class="social-row"><!-- Instagram --> 
+        <a href="https://instagram.com/thehealingspace.carla" target="_blank" rel="noopener" class="social-icon ig" aria-label="Instagram" title="Instagram"></a> <!-- Facebook --> 
+        <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" class="social-icon fb" aria-label="Facebook" title="Facebook"></a> <!-- TikTok --> 
+        <a href="https://tiktok.com/@yourhandle" target="_blank" rel="noopener" class="social-icon tt" aria-label="TikTok" title="TikTok"></a> <!-- LinkedIn --> 
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="social-icon li" aria-label="LinkedIn" title="LinkedIn"></a>
+      </div>
+    </div>
+<!-- Google Business Profile & Reviews -->
+    <div class="stagger-item stagger-4">
+      <div class="google-left">
+        <div class="google-badge">&nbsp;</div>
+        <div>
+          <div class="google-title">Google Business &amp; Reviews</div>
+          <div class="google-sub">★★★★★ Read client recommendations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="toast" class="toast">Contact card downloaded ✓</div>
